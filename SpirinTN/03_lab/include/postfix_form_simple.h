@@ -10,6 +10,8 @@ private:
     std::string expression;
     std::string postfixForm;
 
+    static bool isVariable(char c) noexcept;
+    static bool isBinaryOperation(char c) noexcept;
     static int getPriority(char op);
 public:
     ArithmeticExpression(const std::string& expr);
