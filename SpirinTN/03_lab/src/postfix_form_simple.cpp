@@ -133,3 +133,7 @@ std::vector<char> ArithmeticExpression::getVariables() const {
 
 	return result;
 }
+
+double ArithmeticExpression::compute(const std::vector<std::pair<char, double>>& listOfValues) const {
+
+}
