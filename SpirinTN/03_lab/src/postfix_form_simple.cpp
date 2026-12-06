@@ -1,23 +1,25 @@
-#include <iostream>
 #include <stdexcept>
-#include <unordered_set>
+#include <algorithm>
+#include <array>
 
 #include "postfix_form_simple.h"
 #include "stack.h"
 
+constexpr int CHAR_COUNT = 128;
+
 int ArithmeticExpression::getPriority(char op) {
 	switch (op) {
-		case '*': return 3; break;
-		case '/': return 3; break;
-		case '+': return 2; break;
-		case '-': return 2; break;
-		case '(': return 1; break;
+		case '*': return 3;
+		case '/': return 3;
+		case '+': return 2;
+		case '-': return 2;
+		case '(': return 1;
 		default: throw std::invalid_argument("The operation has not been transferred!");
 	}
 }
 
 bool ArithmeticExpression::isVariable(char c) noexcept {
-	return c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z';
+	return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
 bool ArithmeticExpression::isBinaryOperation(char c) noexcept {
@@ -122,12 +124,13 @@ std::string ArithmeticExpression::getPostfixForm() const {
 }
 
 std::vector<char> ArithmeticExpression::getVariables() const {
-	std::unordered_set<char> uniqueVariables;
+	std::array<bool, CHAR_COUNT> seen{};
 	std::vector<char> result;
 
 	for (char c : postfixForm) {
-		if (isVariable(c) && uniqueVariables.insert(c).second) {
+		if (isVariable(c) && !seen[c]) {
 			result.push_back(c);
+			seen[c] = true;
 		}
 	}
 
@@ -135,5 +138,45 @@ std::vector<char> ArithmeticExpression::getVariables() const {
 }
 
 double ArithmeticExpression::compute(const std::vector<std::pair<char, double>>& listOfValues) const {
+	std::array<double, CHAR_COUNT> values{};
+	std::array<bool, CHAR_COUNT> seen{};
 
+	for (const std::pair<char, double>& p : listOfValues) {
+		if (!isVariable(p.first)) {
+			throw std::invalid_argument(std::string("Invalid variable name: ") + p.first);
+		}
+		if (seen[p.first]) {
+			throw std::invalid_argument(std::string("Several values for variable: ") + p.first);
+		}
+		seen[p.first] = true;
+		values[p.first] = p.second;
+	}
+
+	Stack<double> stackCalculations(static_cast<int>(postfixForm.length()) / 2 + 1);
+	for (char c : postfixForm) {
+		if (isVariable(c)) {
+			if (!seen[c]) {
+				throw std::invalid_argument(std::string("Missing value for variable: ") + c);
+			}
+			stackCalculations.push(values[c]);
+		}
+		else {
+			double op1 = stackCalculations.top();
+			stackCalculations.pop();
+			double op2 = stackCalculations.top();
+			stackCalculations.pop();
+			switch (c) {
+				case '+': stackCalculations.push(op2 + op1); break;
+				case '-': stackCalculations.push(op2 - op1); break;
+				case '*': stackCalculations.push(op2 * op1); break;
+				case '/': 
+					if (op1 == 0.0) {
+						throw std::invalid_argument("Division by zero!");
+					}
+					stackCalculations.push(op2 / op1); 
+					break;
+			}
+		}
+	}
+	return stackCalculations.top();
 }

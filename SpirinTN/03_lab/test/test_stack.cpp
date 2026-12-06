@@ -1,5 +1,6 @@
 #include "stack.h"
 
+#include <stdexcept>
 #include <gtest\gtest.h>
 
 TEST(Stack, can_create_stack_with_positive_length) {

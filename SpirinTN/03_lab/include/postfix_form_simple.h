@@ -14,7 +14,7 @@ private:
     static bool isBinaryOperation(char c) noexcept;
     static int getPriority(char op);
 public:
-    ArithmeticExpression(const std::string& expr);
+    explicit ArithmeticExpression(const std::string& expr);
 
     std::string getExpression() const;
     std::string getPostfixForm() const;
