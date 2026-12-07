@@ -25,21 +25,6 @@ TEST(Stack, can_create_copied_stack) {
     ASSERT_NO_THROW(Stack<char> st2(st1));
 }
 
-TEST(Stack, can_stack_get_capacity) {
-    Stack<char> st(4);
-
-    EXPECT_EQ(4, st.capacity());
-}
-
-TEST(Stack, can_stack_get_size) {
-    Stack<char> st(4);
-    
-    st.push('+');
-    st.push('-');
-
-    EXPECT_EQ(2, st.size());
-}
-
 TEST(Stack, stack_is_empty_on_construction) {
     Stack<char> st(2);
 
@@ -90,7 +75,6 @@ TEST(Stack, can_stack_push_elem) {
     st.push('+');
     st.push('-');
 
-    EXPECT_EQ(st.size(), 2);
     EXPECT_EQ(st.top(), '-');
 }
 
@@ -110,7 +94,6 @@ TEST(Stack, can_stack_pop_elem) {
     st.push('-');
     st.pop();
 
-    EXPECT_EQ(st.size(), 1);
     EXPECT_EQ(st.top(), '+');
 }
 
@@ -149,7 +132,7 @@ TEST(Stack, stack_elements_in_LIFO_order) {
 
 TEST(Stack, copied_stack_is_equal_to_source_one) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
 
@@ -160,7 +143,7 @@ TEST(Stack, copied_stack_is_equal_to_source_one) {
 
 TEST(Stack, copied_stack_has_its_own_memory) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
 
@@ -173,7 +156,7 @@ TEST(Stack, copied_stack_has_its_own_memory) {
 
 TEST(Stack, move_constructor_transfers_data) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
 
@@ -184,7 +167,7 @@ TEST(Stack, move_constructor_transfers_data) {
 
 TEST(Stack, can_assign_stack_to_itself) {
     Stack<char> st(4);
-    for (int i = 0; i < st.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st.push(static_cast<char>(i));
     }
 
@@ -193,7 +176,7 @@ TEST(Stack, can_assign_stack_to_itself) {
 
 TEST(Stack, can_assign_stacks_of_equal_size) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
     Stack<char> st2(4);
@@ -203,18 +186,10 @@ TEST(Stack, can_assign_stacks_of_equal_size) {
     EXPECT_TRUE(st1 == st2);
 }
 
-TEST(Stack, assign_operator_change_stack_size) {
-    Stack<char> st1(8);
-    Stack<char> st2(4);
-
-    st2 = st1;
-
-    EXPECT_EQ(st2.capacity(), 8);
-}
 
 TEST(Stack, can_assign_stack_of_different_size) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
     Stack<char> st2(3);
@@ -226,7 +201,7 @@ TEST(Stack, can_assign_stack_of_different_size) {
 
 TEST(Stack, move_assignment_transfers_data) {
     Stack<char> st1(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
     }
     Stack<char> st2(4);
@@ -238,7 +213,7 @@ TEST(Stack, move_assignment_transfers_data) {
 
 TEST(Stack, compare_equal_stacks_return_true) {
     Stack<char> st1(4), st2(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
         st2.push(static_cast<char>(i));
     }
@@ -248,7 +223,7 @@ TEST(Stack, compare_equal_stacks_return_true) {
 
 TEST(Stack, compare_different_stacks_return_false) {
     Stack<char> st1(4), st2(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
         st2.push(static_cast<char>(i + 1));
     }
@@ -258,7 +233,7 @@ TEST(Stack, compare_different_stacks_return_false) {
 
 TEST(Stack, compare_stack_with_itself_return_true) {
     Stack<char> st(4);
-    for (int i = 0; i < st.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st.push(static_cast<char>(i));
     }
 
@@ -282,7 +257,7 @@ TEST(Stack, stacks_with_different_size_are_not_equal) {
 
 TEST(Stack, not_equal_operator_works_correctly) {
     Stack<char> st1(4), st2(4);
-    for (int i = 0; i < st1.capacity(); i++) {
+    for (int i = 0; i < 4; i++) {
         st1.push(static_cast<char>(i));
         st2.push(static_cast<char>(i + 1));
     }

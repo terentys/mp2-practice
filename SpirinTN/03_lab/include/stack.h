@@ -67,14 +67,6 @@ public:
 		return *this;
 	}
 
-	int capacity() const noexcept {
-		return maxSize;
-	}
-
-	int size() const noexcept { 
-		return topIdx + 1; 
-	}
-
 	bool isEmpty() const noexcept {
 		return topIdx == -1;
 	}
