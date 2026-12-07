@@ -26,7 +26,7 @@ bool ArithmeticExpression::isBinaryOperation(char c) noexcept {
 	return c == '+' || c == '-' || c == '*' || c == '/';
 }
 
-ArithmeticExpression::ArithmeticExpression(const std::string& expr) { // todo 1
+void ArithmeticExpression::checkValid(const std::string& expr) {
 	if (expr.length() == 0) {
 		throw std::invalid_argument("An empty expression was passed!");
 	}
@@ -77,8 +77,10 @@ ArithmeticExpression::ArithmeticExpression(const std::string& expr) { // todo 1
 	if (countOpeningBracket != countClosingBracket) {
 		throw std::invalid_argument("The expression contains unbalanced parentheses!");
 	}
+}
 
-	Stack<char> stackValues(static_cast<int>(expr.length())); // todo 2
+std::string ArithmeticExpression::buildPostfixForm(const std::string& expr) {
+	Stack<char> stackValues(static_cast<int>(expr.length()));
 	Stack<char> stackOperations(static_cast<int>(expr.length()));
 	for (char c : expr) {
 		if (isVariable(c)) {
@@ -107,13 +109,20 @@ ArithmeticExpression::ArithmeticExpression(const std::string& expr) { // todo 1
 		stackOperations.pop();
 	}
 
-	expression = expr;
+	std::string postfixForm;
 	postfixForm.reserve(expr.length());
 	while (!stackValues.isEmpty()) {
 		postfixForm += stackValues.top();
 		stackValues.pop();
 	}
 	std::reverse(postfixForm.begin(), postfixForm.end());
+	return postfixForm;
+}
+
+ArithmeticExpression::ArithmeticExpression(const std::string& expr) {
+	checkValid(expr);
+	expression = expr;
+	postfixForm = buildPostfixForm(expr);
 }
 
 std::string ArithmeticExpression::getExpression() const {

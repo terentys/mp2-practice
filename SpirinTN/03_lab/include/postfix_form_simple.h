@@ -13,6 +13,9 @@ private:
     static bool isVariable(char c) noexcept;
     static bool isBinaryOperation(char c) noexcept;
     static int getPriority(char op);
+    static void checkValid(const std::string& expr);
+    static std::string buildPostfixForm(const std::string& expr);
+
 public:
     explicit ArithmeticExpression(const std::string& expr);
 
